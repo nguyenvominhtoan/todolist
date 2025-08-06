@@ -1,11 +1,24 @@
 import TodoItem from "./components/todoItem";
 import "./App.css";
+import { useState } from "react";
 function App() {
-  const todoList = [Sleeping, Learning, Playing, Watching];
+  const [todoList, setTodoList] = useState([
+    { id: 1, name: "Sleeping" },
+    { id: 2, name: "Learning" },
+    { id: 3, name: "Playing" },
+    { id: 4, name: "Watching" },
+  ]);
+  // const todoList = [
+  //   { id: 1, name: "Sleeping" },
+  //   { id: 2, name: "Learning" },
+  //   { id: 3, name: "Playing" },
+  //   { id: 4, name: "Watching" },
+  // ];
 
   const todos = todoList.map((todo) => {
-    return <TodoItem name={todo} />;
+    return <TodoItem name={todo.name} key={todo.id} />;
   });
+
   return (
     <div className="container">
       <input
@@ -13,12 +26,18 @@ function App() {
         name="add-new-task"
         placeholder="Add new task"
         className="task-input"
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            const value = e.target.value;
+            console.log(value);
+            setTodoList([
+              ...todoList,
+              { id: crypto.randomUUID(), name: value },
+            ]);
+          }
+        }}
       />
-      <div>
-        <TodoItem name="Sleeping" />
-        <TodoItem name="Learning" />
-        <TodoItem name="Play Basketball" />
-      </div>
+      <div>{todos}</div>
     </div>
   );
 }
