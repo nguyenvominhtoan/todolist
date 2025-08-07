@@ -25,6 +25,8 @@ body {
 }
 
 .todo-item {
+  display: flex;
+  justify-content: space-between;
   background-color: #f0f8ff;
   padding: 12px 15px;
   border-radius: 8px;
