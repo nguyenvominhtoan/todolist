@@ -1,7 +1,11 @@
 import TodoItem from "./components/todoItem";
 import "./App.css";
 import { useRef, useState } from "react";
+import Sidebar from "./components/Sidebar";
+import FilterPanel from "./components/FilterPanel";
 function App() {
+  const [showSidebar, setShowSidebar] = useState(false);
+  const [activeTodoItemId, setActiveTodoItem] = useState();
   const [todoList, setTodoList] = useState([
     { id: 1, name: "Sleeping", isImportant: false, isCompleted: true },
     { id: 2, name: "Learning", isImportant: true, isCompleted: false },
@@ -17,8 +21,21 @@ function App() {
     });
     setTodoList(newTodoList);
   };
-  const inputRef = useRef();
+  const handleTodoItemClick = (TodoId) => {
+    setShowSidebar(true);
+    setActiveTodoItem(TodoId);
+  };
+  const activeTodoItem = todoList.find((todo) => todo.id === activeTodoItemId);
 
+  const handleTodoItemChange = (newTodo) => {
+    const newTodoList = todoList.map((todo) => {
+      if (todo.id === newTodo.id) {
+        return newTodo;
+      }
+      return todo;
+    });
+    setTodoList(newTodoList);
+  };
   const todos = todoList.map((todo) => {
     return (
       <TodoItem
@@ -28,31 +45,48 @@ function App() {
         isImportant={todo.isImportant}
         isComplete={todo.isCompleted}
         handleCompleteCheckboxChange={handleCompleteCheckboxChange}
+        handleTodoItemClick={handleTodoItemClick}
       />
     );
   });
-
+  const inputRef = useRef();
   return (
-    <div className="container">
-      <input
-        ref={inputRef}
-        type="text"
-        name="add-new-task"
-        placeholder="Add new task"
-        className="task-input"
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            const value = e.target.value;
-            console.log(value);
-            setTodoList([
-              ...todoList,
-              { id: crypto.randomUUID(), name: value },
-            ]);
-            inputRef.current.value = "";
-          }
-        }}
-      />
-      <div>{todos}</div>
+    <div className="main-content">
+      <FilterPanel />
+      <div className="container">
+        <input
+          ref={inputRef}
+          type="text"
+          name="add-new-task"
+          placeholder="Add new task"
+          className="task-input"
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              const value = e.target.value;
+              console.log(value);
+              setTodoList([
+                ...todoList,
+                {
+                  id: crypto.randomUUID(),
+                  name: value,
+                  isCompleted: false,
+                  isImportant: false,
+                },
+              ]);
+              inputRef.current.value = "";
+            }
+          }}
+        />
+        <div>{todos}</div>
+      </div>
+      {showSidebar && (
+        <Sidebar
+          key={activeTodoItemId}
+          TodoItem={activeTodoItem}
+          handleTodoItemChange={handleTodoItemChange}
+          setShowSidebar={setShowSidebar}
+        />
+      )}
     </div>
   );
 }

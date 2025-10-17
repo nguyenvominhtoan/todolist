@@ -1,0 +1,15 @@
+.filter-panel {
+  background-color: #fff;
+}
+.filter-item {
+  background-color: #e6e6e6;
+  border-radius: 5px;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+.filter-container {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 50% 50%;
+}

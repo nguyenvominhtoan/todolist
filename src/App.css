@@ -2,18 +2,22 @@ body {
   font-family: Arial, sans-serif;
   background-color: #f4f4f4;
   padding: 2rem;
+}
+.main-content {
   display: flex;
   justify-content: center;
 }
-
 .container {
   background-color: white;
   padding: 2rem;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   width: 400px;
+  flex: 1;
 }
-
+.filter-panel {
+  flex: 2;
+}
 .task-input {
   width: 100%;
   padding: 10px 15px;
